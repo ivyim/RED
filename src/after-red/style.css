@@ -1,0 +1,36 @@
+@property --pocket-drop{syntax:"<length>";inherits:true;initial-value:0px}
+.after-red .field{display:grid;place-items:center}
+.after-red .mast{z-index:2;transition:opacity .85s}
+.after-red.reading .mast{opacity:.45}
+.envelope-target{width:min(72vw,54vh,calc(70vh - 60px),630px)}
+.after-red .envelope{position:relative;--insert-width:83%;--insert-half:90.83%;width:100%;aspect-ratio:261/163;isolation:isolate}
+.after-red .shell,.after-red .seal,.after-red .letter{position:absolute}
+.lining,.pocket{inset:0;background:url('/RED/assets/envelope-open.jpg') 50% 75.55% / 180.65% 195.2% no-repeat}
+.pocket{z-index:3;clip-path:polygon(0 0,4.9% 2.8%,8% 6.4%,34.8% 41.3%,65.4% 41.3%,92% 6.4%,95% 2.8%,100% 0,100% 100%,0 100%)}
+.hinge{inset:0 0 auto;height:61.2%;transform-origin:50% 0;transform-style:preserve-3d;z-index:4}
+.leaf{position:absolute;inset:0;backface-visibility:hidden;filter:drop-shadow(.25px .7px 0 #390c10) drop-shadow(.6px 1.5px 1.3px rgba(26,4,7,.62))}
+.leaf .paper-face{position:absolute;inset:0;clip-path:url(#flap-profile)}
+/* Turn the lower pocket panel toward the fold at the body's photographic scale. */
+.paper-face::before{content:"";position:absolute;inset:0;background:url('/RED/assets/envelope-open.jpg') 50% 83% / 180.65% 345% no-repeat;transform:scaleY(-1)}
+.inside{transform:rotateY(180deg)}
+.inside .paper-face::before{transform:rotate(180deg)}
+.seal{z-index:5;left:38%;top:32%;width:24%;height:40%;border-radius:50%;background:url('/RED/assets/wax-seal.png') 52% 44% / 139% 135% no-repeat}
+/* Register the full sealed photograph to the body. The seal button alone receives clicks. */
+.seal::before{content:"";position:absolute;left:-158.333%;top:-80%;width:416.667%;height:250%;background:url('/RED/assets/envelope-closed.jpg') 50% 47.97% / 171.6% 154% no-repeat;pointer-events:none}
+.sleeve{position:absolute;inset:0;z-index:2;pointer-events:none}
+/* Opaque exterior below the pocket, in front of the inserted sheet. */
+.sleeve::after{content:"";position:absolute;inset:100% 0 auto;height:150vh;background:#000;z-index:3;translate:0 var(--pocket-drop,0px)}
+.letter{pointer-events:auto;left:50%;top:calc(var(--insert-half) + 43%);transform:translate(-50%,-50%) scale(var(--insert-scale));width:490px;aspect-ratio:169/231;z-index:2;overflow:hidden;container-type:inline-size;isolation:isolate;background:#ede8df url('/RED/assets/letter-paper.png') 50% 50% / 266% 110% no-repeat;visibility:hidden;color:#231b17}
+.hand{position:absolute;z-index:1;inset:8% 9%;display:flex;flex-direction:column;align-items:flex-start;gap:3.8cqw;font:400 5.5cqw/1.15 "Bickham Script Pro 3","Bickham Script Pro","Snell Roundhand","Edwardian Script ITC",cursive;font-synthesis:none;color:#332c28}
+.hand p{margin:0}
+.hand p:not(.signature-line){position:relative;top:5.95238%;font-weight:300;-webkit-font-smoothing:antialiased;-webkit-text-stroke:.13px rgba(237,232,223,.65)}
+.hand p:first-child{font-size:1.28em;margin-bottom:calc(.55em + 8.2cqw)}
+.hand .signature-line{margin-top:auto;align-self:flex-end;text-align:right;font:inherit;line-height:1.1}
+.signature-line span{display:inline-block;font-size:1.85em;color:#820d24;transform:rotate(-5deg);transform-origin:85% 75%}
+.take{position:absolute;z-index:2;inset:0;width:100%;height:100%}
+.kiss{position:absolute;width:22%;pointer-events:none;mix-blend-mode:multiply}
+.envelope.unsealed .hinge{z-index:1;transform:perspective(1100px) rotateX(180deg)}
+.envelope.unsealed .letter{visibility:visible;top:var(--insert-half)}
+.envelope.read{--reading-center:calc(50% + min(21px,2.6vh))}
+.envelope.read .letter{transform:translate(-50%,-50%) scale(var(--read-scale));top:var(--reading-center);cursor:crosshair}
+.envelope.read .sleeve::after,.envelope.read .shell,.envelope.read .seal,.envelope.read .take{display:none}

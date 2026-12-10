@@ -1,0 +1,27 @@
+.experience{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:#000;--mark-size:min(14vh,clamp(44px,min(6.6vw,11.7vh),88px));--header-center:max(calc(var(--mark-size) / 2),calc(7vh - 12px));--header-height:max(calc(2.5vh + max(34px,6vh)),calc(var(--header-center) + 4.55vh + var(--mark-size) * .175))}
+.experience .mast{--header-center:inherit;inset:0 0 auto;height:var(--header-height);background:#000}
+.chapter-mark{position:absolute;left:50%;top:var(--header-center);transform:translate(-50%,-50%);width:clamp(44px,min(6.6vw,11.7vh),88px);max-height:14vh;aspect-ratio:1;pointer-events:auto}
+.chapter-mark canvas{display:block;width:100%;height:100%}
+.stage{position:absolute;inset:var(--header-height) 0 0;overflow:hidden}
+.stage iframe{display:block;border:0;width:100%;height:100%;background:#000}
+.stage iframe:is([src="/RED/scenes/juicy.html"],[src="/RED/scenes/stop.html"]){position:absolute;bottom:0;height:86vh}
+.experience-footer{position:absolute;z-index:1;left:0;right:0;bottom:11%;height:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.experience-footer h1{margin:0;padding-left:.45em;font:400 clamp(10px,1.12vw,17px)/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.45em;color:var(--red);text-shadow:0 0 3px #000,0 0 7px #000}
+.experience-footer h1,.step{isolation:isolate;position:relative}
+.experience-footer h1::before,.step::before{content:"";position:absolute;z-index:-1;inset:-.9em -1.35em;pointer-events:none;background:radial-gradient(ellipse,#000c 0%,#0009 38%,transparent 73%)}
+.step{position:absolute;top:50%;width:44px;height:44px;display:grid;place-items:center;pointer-events:auto}
+.previous{left:max(5.4%,24px);transform:translate(-50%,-50%)}
+.next{right:max(5.4%,24px);transform:translate(50%,-50%)}
+.step::before{inset:0}
+.step::after{content:"";display:block;width:clamp(8px,.93vw,13px);aspect-ratio:1;border-top:1px solid currentColor;border-right:1px solid currentColor;filter:drop-shadow(0 0 2px #000);transform:rotate(45deg)}
+.previous::after{transform:rotate(-135deg)}
+.step[aria-disabled="true"]{color:#670018;pointer-events:none}
+.stage:has(iframe[src="/RED/scenes/alarm.html"]){inset:0;z-index:-1}
+.experience:has(iframe[src="/RED/scenes/alarm.html"]) .mast{background:transparent}
+
+/* ALARM composites its atmosphere in the iframe beneath the navigation. */
+.experience:has(iframe[src="/RED/scenes/alarm.html"]) .stage{z-index:0}
+.experience:has(iframe[src="/RED/scenes/alarm.html"]) .mast{z-index:1}
+.experience:has(iframe[src="/RED/scenes/alarm.html"]) .experience-footer h1{text-shadow:none}
+.experience:has(iframe[src="/RED/scenes/alarm.html"]) .experience-footer :is(h1,.step)::before{content:none}
+.experience:has(iframe[src="/RED/scenes/alarm.html"]) .step::after{filter:none}

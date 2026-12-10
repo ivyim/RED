@@ -1,0 +1,49 @@
+:root{color-scheme:dark;--red:#dd0028;font-family:"Helvetica Neue",Arial,sans-serif;background:#000;color:var(--red)}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden}
+a,button{color:inherit;font:inherit;text-decoration:none}
+button{padding:0;border:0;background:none;cursor:pointer}
+:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+.home{position:fixed;inset:0;overflow:hidden;background:#000}
+.main-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(44vw,85vh);aspect-ratio:440/206}
+.home > .main-mark{transform:translate(-50%,-50%) scale(.95)}
+[data-mark]{display:block;width:100%;height:100%}
+.ribbons{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.help,.menu{position:absolute;top:2.5vh;width:max(40px,4.4vw);height:max(34px,6vh);display:grid;place-items:center}
+.help{left:1.6vw}
+.help svg{display:block;height:clamp(14px,1.56vw,24px);width:auto;pointer-events:none}
+.menu{right:2.2vw}
+.menu i,.menu i::before,.menu i::after{display:block;width:clamp(24px,2.9vw,46px);height:1px;background:var(--red)}
+.menu i{position:relative;transform:scale(.75)}
+.menu i::before,.menu i::after{content:"";position:absolute;left:0}
+.menu i::before{bottom:clamp(6px,.85vw,13px)}.menu i::after{top:clamp(6px,.85vw,13px)}
+.backdrop,.panel{position:fixed;inset-block:0}
+.backdrop{inset-inline:0;background:rgba(0,0,0,.24);opacity:0;pointer-events:none;transition:opacity .4s;z-index:2}
+.backdrop.visible{opacity:1}.backdrop.blocking{pointer-events:auto}
+.panel{z-index:3;background:#000;overflow:hidden;transition:transform .42s cubic-bezier(.22,.72,.22,1);visibility:hidden;transition-property:transform,visibility;container-type:inline-size}
+.panel.open{transform:translateX(0);visibility:visible}
+.intro{left:0;width:37.7vw;border-right:1px solid #631020;box-shadow:6px 0 20px #0009;transform:translateX(-110%)}
+.index{right:0;width:19.4vw;border-left:1px solid #4c111b;box-shadow:-5px 0 18px #0009;transform:translateX(115%)}
+.panel header,.index nav a{font-size:clamp(10px,1.18vw,18px)}
+.panel header{position:relative;z-index:2;height:8.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #a60021;letter-spacing:.32em}
+.intro header{margin-left:9.5%;padding-right:4%}.index header{margin:0 8%}
+.panel header button{position:relative;width:32px;height:34px}
+.panel header button::before,.panel header button::after{content:"";position:absolute;left:50%;top:50%;height:1px;width:clamp(18px,2.1vw,30px);background:var(--red);transform:translate(-50%,-50%) rotate(45deg)}
+.panel header button::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.intro-content{margin:0 11% 0 13.5%;padding-top:21vh;position:relative;top:27px}
+.intro .ribbons{mask-image:linear-gradient(to bottom,#000d 35%,#000 55%)}
+.panel .ribbons{opacity:.78}
+@font-face{font-family:"RED Intro Light";src:local("HelveticaNeue-Light"),local("Helvetica Neue Light"),local("Segoe UI Light");font-weight:300;font-style:normal}
+.copy{font-family:"RED Intro Light","Helvetica Neue",system-ui,sans-serif;font-synthesis:none;margin-top:0;color:#e1dfdf;font-size:clamp(12px,min(3.77cqw,2.68vh),25px);line-height:1.19;font-weight:300}
+.copy p{margin:0 0 2.9vh}.copy p:nth-child(2){max-width:86%}
+.intro h2{margin:4.4vh 0 0;font-family:Impact,"Helvetica Neue",Arial,sans-serif;font-weight:900;font-size:min(9.5cqw,6.9vh);line-height:.98;letter-spacing:-.015em;color:#ca0827}
+.intro h2::before{content:"";display:block;width:16%;height:1px;background:#ac0020;margin-bottom:4.2vh}
+.index nav{margin:clamp(8px,2vh,18px) 14% 0;position:relative;z-index:1}
+.index nav a{display:flex;align-items:center;height:max(44px,calc(8.4vh + clamp(22px,3vh,30px)));border-bottom:1px solid #95001e66;font-weight:300;letter-spacing:.22em;white-space:nowrap}
+.index nav a:last-child{border:0}
+@media(max-width:700px) and (orientation:portrait){
+.main-mark{width:77vw}.intro{width:min(88vw,450px)}.index{width:min(58vw,300px)}
+.intro-content{padding-top:20vh}
+}
+@media(max-height:450px){.copy{font-size:min(3.77cqw,2.9vh)}.intro-content{padding-top:20vh}}
+@media(prefers-reduced-motion:reduce){.panel,.backdrop{transition-duration:0s}}

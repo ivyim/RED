@@ -1,0 +1,7 @@
+.chapter-back,.choices a{position:absolute;transform:translate(-50%,-50%);border-radius:40%}
+.chapter-back{left:50%;top:27.8%;width:min(11vw,19vh);height:13vh}
+.branches{position:absolute;left:22%;width:56%;top:37.3%;height:9.4%;overflow:visible;pointer-events:none}
+.branches path{fill:none;stroke:#c50022;stroke-width:1.15;vector-effect:non-scaling-stroke}
+.choices a{top:63.8%;width:min(21vw,37vh);height:min(23vw,31vh)}
+.choices a:nth-child(1){left:22%}.choices a:nth-child(2){left:50%}.choices a:nth-child(3){left:78%}
+@media(orientation:portrait){.choices a{width:27vw;height:30vw}.chapter-back{width:16vw}}

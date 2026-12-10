@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>RED 02 — SYSTEM FAILURE</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/RED/src/experiences/system-failure/style.css">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs><filter id="signal-tear" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage id="signal-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="addresses"/>
+      <feDisplacementMap id="signal-shift" in="SourceGraphic" in2="addresses" xChannelSelector="R" yChannelSelector="G" result="torn"/>
+      <feComposite in="torn" in2="addresses" operator="in" result="valid-strips"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="valid-strips"/></feMerge>
+    </filter></defs>
+  </svg>
+  <main id="system"><canvas aria-hidden="true"></canvas></main>
+  <script type="module" src="/RED/src/experiences/system-failure/main.js"></script>
+</body>
+</html>

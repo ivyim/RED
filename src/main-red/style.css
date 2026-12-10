@@ -1,0 +1,11 @@
+.exhibition,.field{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;background:#000}
+.mast{position:absolute;inset:0 0 auto;--header-center:max(3.5vh,calc(7vh - 12px));height:max(calc(2.5vh + max(34px,6vh)),calc(var(--header-center) + 4.55vh));pointer-events:none}
+.mast button,.signature a{pointer-events:auto}
+.signature{position:absolute;width:min(36vw,55vh);height:14vh;top:var(--header-center);left:50%;transform:translate(-50%,-50%) scale(.50625);transform-origin:center}
+.signature .main-mark{width:24%}
+.signature .ribbons{mask-image:linear-gradient(90deg,transparent,#000 21% 79%,transparent)}
+.symbols{position:absolute;inset:0;pointer-events:none}
+.symbols a{position:absolute;top:50%;transform:translate(-50%,-50%);pointer-events:auto;width:min(21vw,35vh);height:min(21vw,38vh);border-radius:46%}
+.symbols a:nth-child(1){left:22.5%}.symbols a:nth-child(2){left:50%}.symbols a:nth-child(3){left:77.5%;width:min(24vw,41vh);height:min(15vw,26vh)}
+.prompt{position:absolute;left:50%;top:88%;margin:0;transform:translate(-50%,-50%);white-space:nowrap;color:#dc0026;font-size:clamp(9px,1vw,16px);letter-spacing:.49em;font-weight:400}
+@media(orientation:portrait){.signature{width:48vw}.symbols a:nth-child(1){left:17%}.symbols a:nth-child(3){left:83%}.symbols a{width:29vw;height:32vw}.symbols a:nth-child(3){width:31vw;height:23vw}}
